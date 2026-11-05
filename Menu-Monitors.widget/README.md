@@ -2,8 +2,6 @@
 
 A compact menu-bar-style widget that shows three vertical system meters — **CPU**, **GPU**, and **RAM** — with live usage percentages. Each meter fills and changes color based on load: blue when idle, yellow above 50%, and red above 90%.
 
-![Screenshot](screenshot.png)
-
 ## Features
 
 - Three vertical "battery-style" meters for CPU, GPU, and RAM usage
