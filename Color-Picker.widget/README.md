@@ -14,7 +14,7 @@ A color picker widget with native eyedropper and color format conversion.
 
 ## How it works
 
-The widget renders a `CPicker` React component:
+The widget renders a `ColorPicker` React component:
 
 1. A 28×28 button with an invisible `<input type="color">` overlay
 2. On click:

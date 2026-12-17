@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "appinapp-react";
+import { setHeight, setWidth } from "appinapp-window";
 
 const Pipette = ({ size = 16 }) => (
   <svg
@@ -68,7 +69,7 @@ const writeClipboard = async (text) => {
   }
 };
 
-const CPicker = ({ setHeight, setWidth }) => {
+const ColorPicker = () => {
   const [hex, setHex] = useState(null);
   const [open, setOpen] = useState(false);
   const [picking, setPicking] = useState(false);
@@ -90,12 +91,12 @@ const CPicker = ({ setHeight, setWidth }) => {
           await setHeight(h);
           await setWidth(w);
         } catch (err) {
-          console.error("CPicker resize failed:", err);
+          console.error("ColorPicker resize failed:", err);
         }
       });
       return resizeQueue.current;
     },
-    [setHeight, setWidth],
+    [],
   );
 
   const closePopover = useCallback(async () => {
@@ -275,4 +276,4 @@ const CPicker = ({ setHeight, setWidth }) => {
   );
 };
 
-export default CPicker;
+export default ColorPicker;
