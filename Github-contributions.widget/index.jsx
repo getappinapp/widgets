@@ -75,11 +75,11 @@ export default function GithubWidget() {
 
   useEffect(() => {
     load();
-    const id = setInterval(load, refreshFrequency);
+    const id = setInterval(load, 3600000);
     return () => clearInterval(id);
   }, []);
 
-  const columns = Math.floor((width - 24) / 15);
+  const columns = Math.floor((399 - 24) / 15);
 
   if (loading) {
     return (
@@ -185,8 +185,8 @@ export const className = `
 .github-widget {
   background: #111;
   padding: 12px;
-  height: 100vh;
-  width: 100vw;
+  height: 100%;
+  width: 100%;
   border-radius: 10px;
   webkit-user-select: none;
   pointer-events: none;

@@ -1,13 +1,17 @@
 {
-  "name": "Currency new",
-  "description": "A macOS widget displaying real-time USD/UZS exchange rates from the Central Bank of Uzbekistan, featuring an interactive 11-day trend chart with hover tooltips and automatic caching.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "window",
   "zIndex": "normal",
-  "height": 80,
   "width": 245,
-  "x": 10,
-  "y": 10,
+  "height": 80,
+  "x": 234,
+  "y": 711,
   "onAllWorkspaces": true,
-  "refreshFrequency": 86400000
+  "clickThrough": false,
+  "refreshFrequency": 86400000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

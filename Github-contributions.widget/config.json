@@ -1,13 +1,17 @@
 {
-  "name": "Github contributions",
-  "description": "A Github contribution graph widget showing your yearly commit activity as a heatmap.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "window",
   "zIndex": "normal",
-  "height": 125,
   "width": 399,
-  "x": 10,
-  "y": 20,
+  "height": 125,
+  "x": 395,
+  "y": 62,
   "onAllWorkspaces": true,
-  "refreshFrequency": 3600000
+  "clickThrough": false,
+  "refreshFrequency": 3600000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

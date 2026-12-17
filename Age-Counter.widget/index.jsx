@@ -25,7 +25,7 @@ const AgeCalculator = () => {
   const [intPart, decPart = ""] = ageYears.toFixed(DECIMAL_PLACES).split(".");
 
   return (
-    <div className="age-counter" style={{ height: height, width: width }}>
+    <div className="age-counter" style={{ height: "100%", width: "100%" }}>
       <span className="int number">{intPart}</span>
       <span className="dot number">.</span>
       <span className="dec number">{decPart}</span>

@@ -135,15 +135,15 @@ export const className = `
   .cw-root {
     position: relative;
     box-sizing: border-box;
-    width: 400;
-    height: 50;
+    width: 200px;
+    height: 200px;
     border-radius: 20px;
     overflow: hidden;
     font-family: "Inter", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     user-select: none;
     -webkit-user-select: none;
-    padding: 17%;
+    padding: 17px;
     font-size: 52px;
   }
 

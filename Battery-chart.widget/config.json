@@ -1,13 +1,17 @@
 {
-  "name": "Battery chart",
-  "description": "A widget that tracks battery level over time with a smooth SVG chart. Displays current percentage, charging status, time remaining, and a 10-hour history with green (on battery) and blue (charging) gradient fills. Auto-refreshes every 60 seconds.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 150,
-  "width": 250,
-  "x": 10,
-  "y": 10,
+  "width": 200,
+  "height": 180,
+  "x": 244,
+  "y": 425,
   "onAllWorkspaces": true,
-  "refreshFrequency": 60000
+  "clickThrough": false,
+  "refreshFrequency": 60000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": 0,
+    "corner_radius": 5,
+    "tint_color": null
+  }
 }

@@ -209,12 +209,6 @@ function pickAccent(palette, background) {
   return best;
 }
 
-function applyColorScheme(background, color) {
-  if (!background) return;
-  document.documentElement.style.setProperty("--color", color);
-  document.documentElement.style.setProperty("--background", background);
-}
-
 export function getAverageRGB(e) {
   try {
     const img = e.target;
@@ -227,13 +221,11 @@ export function getAverageRGB(e) {
 
     const samples = samplePixels(ctx, size);
     if (!samples.length) {
-      applyColorScheme("23,23,23", "255,255,255");
       return;
     }
 
     const palette = kMeans(samples, 6, 10);
     if (!palette.length) {
-      applyColorScheme("23,23,23", "255,255,255");
       return;
     }
 
@@ -242,10 +234,13 @@ export function getAverageRGB(e) {
       pickAccent(palette, background) || getContrastColor(background);
     accent = ensureContrast(accent, background, 4.5);
 
-    applyColorScheme(background.join(","), accent.join(","));
+    const root = e.currentTarget?.closest(".appinapp-widget");
+    if (root) {
+      root.style.setProperty("--color", background.join(","));
+      root.style.setProperty("--background", accent.join(","));
+    }
   } catch (error) {
     console.error("Error in getAverageRGB:", error);
-    applyColorScheme("128,128,128", "255,255,255");
   }
 }
 
@@ -554,10 +549,7 @@ const SpotifyPlayer = ({ run, output }) => {
   };
 
   useEffect(() => {
-    if (spotifyData.track_name === "Not Running") {
-      document.documentElement.style.setProperty("--color", "255,255,255");
-      document.documentElement.style.setProperty("--background", "23,23,23");
-    }
+    // Colors are scoped to the widget root via getAverageRGB now.
   }, [spotifyData.track_name]);
 
   const playPause = async () => {
@@ -587,14 +579,13 @@ const SpotifyPlayer = ({ run, output }) => {
         position: "relative",
         fontFamily: "sans-serif",
         borderRadius: 18,
-        height: 80,
+        height: 70,
         width: 250,
         display: "flex",
         alignItems: "center",
         color: `rgb(var(--color,255,255,255))`,
         backgroundColor: `rgb(var(--background,23,23,23))`,
         overflow: "hidden",
-        backdropFilter: "blur(10px)",
         userSelect: "none",
       }}
     >
@@ -816,7 +807,6 @@ const SpotifyPlayer = ({ run, output }) => {
                 transform: "translateX(-50%)",
                 padding: "2px 6px",
                 borderRadius: 9999,
-                backdropFilter: "blur(10px)",
                 fontSize: 10,
                 fontWeight: "bold",
                 whiteSpace: "nowrap",
@@ -982,5 +972,7 @@ export const className = `
   92%, 100% {
     transform: translateX(calc(-1 * var(--marquee-distance)));
   }
-}
+  }
 `;
+
+export const command = `osascript -e 'tell application "Spotify" to if it is running then (name of current track) & "|" & (artist of current track) & "|" & (artwork url of current track) & "|" & (if player state is playing then "playing" else "paused") & "|" & (duration of current track) & "|" & (player position) else "Not Running" end if' 2>/dev/null || echo "Not Running"`;

@@ -72,11 +72,7 @@ const SystemMeters = ({ run }) => {
   const busy = useRef(false);
 
   useEffect(() => {
-    try {
-      document.body.style.margin = "0";
-      document.body.style.background = "transparent";
-      document.body.style.overflow = "hidden";
-    } catch (e) {}
+    // Styles are scoped to the widget root via inline styles; no global document.body changes.
   }, []);
 
   useEffect(() => {

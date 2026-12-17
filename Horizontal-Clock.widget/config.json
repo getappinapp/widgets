@@ -1,12 +1,17 @@
 {
-  "name": "Horizontal Clock",
-  "description": "A sleek horizontal clock widget featuring smooth animated seconds transitions with a parallax blur effect.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 50,
-  "width": 400,
-  "x": 10,
-  "y": 10,
-  "onAllWorkspaces": true
+  "width": 200,
+  "height": 200,
+  "x": 1244,
+  "y": 674,
+  "onAllWorkspaces": true,
+  "clickThrough": false,
+  "refreshFrequency": null,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

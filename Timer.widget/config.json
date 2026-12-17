@@ -1,13 +1,17 @@
 {
-  "name": "Timer",
-  "description": "Pomodoro timer widget with rounded time based outline.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 70,
   "width": 160,
-  "x": 300,
-  "y": 145,
+  "height": 70,
+  "x": 264,
+  "y": 623,
   "onAllWorkspaces": true,
-  "refreshFrequency": 1000
+  "clickThrough": false,
+  "refreshFrequency": 1000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

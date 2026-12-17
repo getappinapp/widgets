@@ -18,6 +18,62 @@ export default function Taqvim({ output }) {
   const meta = data?.meta;
   const current = loading ? null : activeKey(times, meta?.now);
 
+  const screen = {
+    width: 350,
+    height: 80,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    WebkitUserSelect: "none",
+    pointerEvents: "none",
+  };
+
+  const widget = {
+    width: 350,
+    height: 80,
+    top: 100,
+    left: 400,
+    background: "#111",
+    borderRadius: 8,
+    padding: "8px 12px",
+    color: "#fff",
+    fontFamily: "system-ui",
+  };
+
+  const topRow = {
+    display: "flex",
+    justifyContent: "space-between",
+    fontSize: 12,
+    opacity: 0.8,
+    marginBottom: 6,
+  };
+
+  const timesRow = {
+    display: "flex",
+    justifyContent: "space-between",
+  };
+
+  const column = {
+    textAlign: "center",
+    minWidth: 40,
+  };
+
+  const label = {
+    fontSize: 11,
+    opacity: 0.7,
+  };
+
+  const time = {
+    fontSize: 14,
+    padding: "2px 6px",
+    borderRadius: 999,
+  };
+
+  const activeTime = {
+    background: "#0b5d2d",
+    fontWeight: 600,
+  };
+
   return (
     <div style={screen}>
       <style>{skeletonCSS}</style>
@@ -133,62 +189,6 @@ function formatDate(iso) {
     month: "short",
   });
 }
-
-const screen = {
-  width: width,
-  height: height,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  WebkitUserSelect: "none",
-  pointerEvents: "none",
-};
-
-const widget = {
-  width: width,
-  height: height,
-  top: 100,
-  left: 400,
-  background: "#111",
-  borderRadius: 8,
-  padding: "8px 12px",
-  color: "#fff",
-  fontFamily: "system-ui",
-};
-
-const topRow = {
-  display: "flex",
-  justifyContent: "space-between",
-  fontSize: 12,
-  opacity: 0.8,
-  marginBottom: 6,
-};
-
-const timesRow = {
-  display: "flex",
-  justifyContent: "space-between",
-};
-
-const column = {
-  textAlign: "center",
-  minWidth: 40,
-};
-
-const label = {
-  fontSize: 11,
-  opacity: 0.7,
-};
-
-const time = {
-  fontSize: 14,
-  padding: "2px 6px",
-  borderRadius: 999,
-};
-
-const activeTime = {
-  background: "#0b5d2d",
-  fontWeight: 600,
-};
 
 export const command =
   'curl -s "https://namoz-vaqti.uz/?format=json&lang=lotin&period=today&region=toshkent"';

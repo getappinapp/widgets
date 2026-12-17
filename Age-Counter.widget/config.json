@@ -1,13 +1,17 @@
 {
-  "name": "Age Counter",
-  "description": "A real-time age counter displaying your exact age in years with 9 decimal places.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 50,
   "width": 230,
-  "x": 10,
-  "y": 895,
+  "height": 50,
+  "x": 14,
+  "y": 894,
   "onAllWorkspaces": true,
-  "refreshFrequency": 100
+  "clickThrough": false,
+  "refreshFrequency": 100,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

@@ -67,7 +67,6 @@ const Timer = ({ run }) => {
   const dashOffset = perimeter * progress;
 
   const getColor = () => {
-    if (window.vibeBG) return `rgb(${window.vibeBG})`;
     if (progress < 0.33) return "#4ade80";
     if (progress < 0.66) return "#facc15";
     return "#f87171";
@@ -109,8 +108,8 @@ export default Timer;
 
 export const className = `
 #pomodoro {
-  width: ${width}px;
-  height: ${height}px;
+  width: 160px;
+  height: 70px;
   background: #0f0f0f;
   display: flex;
   justify-content: center;

@@ -226,8 +226,8 @@ const AirPodsBattery = ({ output, error }) => {
       <div
         role="status"
         style={{
-          width: width,
-          height: height,
+          width: "100%",
+          height: "100%",
           boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
@@ -272,8 +272,8 @@ const AirPodsBattery = ({ output, error }) => {
     <section
       aria-label={`${info.name} battery levels`}
       style={{
-        width: width,
-        height: height,
+        width: "100%",
+        height: "100%",
         boxSizing: "border-box",
         padding: "16px 14px 13px",
         overflow: "hidden",

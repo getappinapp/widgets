@@ -1,13 +1,17 @@
 {
-  "name": "Taqvim",
-  "description": "A 5 times pray times widget with islamuz phone widget UI.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "board",
   "zIndex": "normal",
-  "height": 80,
   "width": 350,
+  "height": 80,
   "x": 14,
   "y": 34,
   "onAllWorkspaces": true,
-  "refreshFrequency": 60000
+  "clickThrough": false,
+  "refreshFrequency": 60000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

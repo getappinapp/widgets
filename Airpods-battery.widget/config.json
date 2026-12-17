@@ -1,13 +1,17 @@
 {
-  "name": "Airpods battery",
-  "description": "Shows your Airpods battery in cool UI widget.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "window",
   "zIndex": "normal",
-  "height": 175,
   "width": 200,
-  "x": 10,
-  "y": 10,
+  "height": 175,
+  "x": 14,
+  "y": 711,
   "onAllWorkspaces": true,
-  "refreshFrequency": 30000
+  "clickThrough": false,
+  "refreshFrequency": 30000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

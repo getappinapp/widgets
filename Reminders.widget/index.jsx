@@ -42,7 +42,7 @@ function parseReminders(output) {
 // Reformat AppleScript's verbose date string (e.g. "Thursday, 24 July 2025 at 18:00:00")
 // into "18:00, 24 July"
 function formatDue(due) {
-  if (!due) return null;
+  if (!due || String(due).trim().toLowerCase() === "undefined") return null;
   const timeMatch = due.match(/(\d{1,2}):(\d{2}):\d{2}/);
   const dayMatch = due.match(/(\d{1,2})\s+([A-Za-z]+)\s+\d{4}/);
   if (!dayMatch) return due;
@@ -69,7 +69,7 @@ const RemindersWidget = ({ output, error }) => {
   const isLoading =
     !error &&
     manualOutput === null &&
-    (output === undefined || output === null || output === "");
+    output === undefined;
 
   if (isLoading) {
     return (
@@ -103,7 +103,7 @@ const RemindersWidget = ({ output, error }) => {
   return (
     <div className="reminders-widget">
       {reminders.length === 0 && (
-        <div className="reminders-empty">Nothing pending</div>
+        <div className="reminders-empty">No reminders</div>
       )}
       {reminders.map((r, idx) => {
         const dueLabel = formatDue(r.due);
@@ -217,7 +217,7 @@ export const className = `
   line-height: 1.2;
 }
 
-.reminder-widget .date{
+.reminders-widget .date {
   background: #ffffff10;
   padding: 3px 5px;
   border-radius: 5px;

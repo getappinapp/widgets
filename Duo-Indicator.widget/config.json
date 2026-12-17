@@ -1,13 +1,17 @@
 {
-  "name": "Duo Indicator",
-  "description": "Shows battery, Wi-Fi, and network status with a Duo-style ring indicator.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "window",
   "zIndex": "top",
-  "height": 29,
   "width": 29,
-  "x": 832,
+  "height": 29,
+  "x": 834,
   "y": 2,
   "onAllWorkspaces": true,
-  "refreshFrequency": 15000
+  "clickThrough": false,
+  "refreshFrequency": 60000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": 2,
+    "corner_radius": 18,
+    "tint_color": null
+  }
 }

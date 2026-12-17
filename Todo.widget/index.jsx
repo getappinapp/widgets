@@ -349,8 +349,8 @@ export const className = `
 
   .todo-widget {
     position: relative;
-    width: ${width}px;
-    height: ${height}px;
+    width: 350px;
+    height: 295px;
     max-height: 420px;
     display: flex;
     flex-direction: column;

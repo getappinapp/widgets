@@ -1,0 +1,16 @@
+{
+  "renderMode": "board",
+  "zIndex": "normal",
+  "width": 360,
+  "height": 543,
+  "x": 15,
+  "y": 265,
+  "onAllWorkspaces": true,
+  "clickThrough": false,
+  "refreshFrequency": 60000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": 4,
+    "corner_radius": 5
+  }
+}

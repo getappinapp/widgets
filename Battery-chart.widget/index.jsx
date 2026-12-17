@@ -325,9 +325,12 @@ export default function BatteryChart({ output, error }) {
 }
 
 export const className = `
-  top: 20px;
-  right: 20px;
+.battery-chart {
   user-select: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 `;
 
 const styles = {

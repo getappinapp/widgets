@@ -1,0 +1,17 @@
+{
+  "renderMode": "window",
+  "zIndex": "top",
+  "width": 800,
+  "height": 280,
+  "x": 327,
+  "y": 760,
+  "onAllWorkspaces": true,
+  "clickThrough": true,
+  "refreshFrequency": null,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
+}

@@ -1,13 +1,17 @@
 {
-  "name": "Liquid clock",
-  "description": "An analog clock widget with smooth second hand animation and a liquid background image.",
-  "email": "getappinapp@gmail.com",
   "renderMode": "window",
   "zIndex": "normal",
-  "height": 170,
   "width": 170,
-  "x": 10,
-  "y": 135,
+  "height": 170,
+  "x": 987,
+  "y": 728,
   "onAllWorkspaces": true,
-  "refreshFrequency": 1000
+  "clickThrough": false,
+  "refreshFrequency": 1000,
+  "liquidGlass": {
+    "enabled": true,
+    "variant": 11,
+    "corner_radius": 36,
+    "tint_color": null
+  }
 }

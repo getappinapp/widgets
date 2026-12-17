@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "appinapp-react";
+import { setHeight, setWidth } from "appinapp-window";
 
 const LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 const NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -36,7 +37,7 @@ const smoothstep = (x) => {
   return t * t * (3 - 2 * t);
 };
 
-const MenuClock = ({ setHeight, setWidth }) => {
+const MenuClock = () => {
   const [now, setNow] = useState(new Date());
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
@@ -443,8 +444,8 @@ export default MenuClock;
 
 export const className = `
   .cp-stage {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;

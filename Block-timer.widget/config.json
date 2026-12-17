@@ -1,12 +1,17 @@
 {
-  "name": "Block Timer",
-  "description": "A session-based timer widget with visual track representation.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 190,
   "width": 220,
-  "x": 370,
-  "y": 40,
-  "onAllWorkspaces": true
+  "height": 190,
+  "x": 14,
+  "y": 425,
+  "onAllWorkspaces": true,
+  "clickThrough": false,
+  "refreshFrequency": null,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

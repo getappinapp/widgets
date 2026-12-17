@@ -1,13 +1,17 @@
 {
-  "name": "Currency",
-  "description": "A currency widget which is shows usd-uzs now, but you can customize it to what to show.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 80,
   "width": 230,
-  "x": 10,
-  "y": 10,
+  "height": 80,
+  "x": 14,
+  "y": 618,
   "onAllWorkspaces": true,
-  "refreshFrequency": 86400000
+  "clickThrough": false,
+  "refreshFrequency": 86400000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }

@@ -15,7 +15,7 @@ A collection of desktop widgets for [Appinapp](https://appinapp.mutawirr.uz) —
 | [Horizontal-Clock](./Horizontal-Clock.widget/) | Horizontal clock with animated seconds and a parallax blur effect. |
 | [Liquid-clock](./Liquid-clock.widget/) | Minimal analog clock with smooth second-hand animation over a background image. |
 | [Reminders](./Reminders.widget/) | Incomplete macOS Reminders with due dates, priorities, and notes. |
-| [Spotify-Player](./Spotify-Player.widget/) | Spotify now-playing widget with progress bar, marquee titles, and playback controls. |
+| [Spotify-Player](./Spotify-Player.widget/) | Now Playing widget with progress bar, marquee titles, and playback controls. |
 | [Spotify-Player-New](./Spotify-Player-New.widget/) | Spotify now-playing widget with album-art-driven theming. |
 | [Taqvim](./Taqvim.widget/) | Daily prayer (namoz) times for Tashkent in Uzbek (Latin). |
 | [Timer](./Timer.widget/) | Pomodoro timer with a rounded time-based outline that scales from one `height` value. |

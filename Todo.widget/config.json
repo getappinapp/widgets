@@ -1,13 +1,17 @@
 {
-  "name": "Todo",
-  "description": "A minimalistic, modern to-do list widget with persistent tasks, quick-add, and one-click complete.",
-  "email": "getappinapp@gmail.com",
-  "renderMode": "window",
+  "renderMode": "board",
   "zIndex": "normal",
-  "height": 295,
   "width": 350,
-  "x": 10,
-  "y": 130,
+  "height": 295,
+  "x": 14,
+  "y": 122,
   "onAllWorkspaces": true,
-  "refreshFrequency": 10000
+  "clickThrough": false,
+  "refreshFrequency": 10000,
+  "liquidGlass": {
+    "enabled": false,
+    "variant": null,
+    "corner_radius": null,
+    "tint_color": null
+  }
 }
