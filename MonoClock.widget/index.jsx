@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "appinapp-react";
+import { useState, useEffect } from "appinapp-react";
 import { setWidth, setHeight } from "appinapp-window";
 import { Sun, Moon, Cloud, CloudSun, CloudFog, CloudDrizzle, CloudRain, CloudSnow, CloudLightning } from "appinapp-icons";
 import font from "./mono.ttf";
@@ -27,21 +27,16 @@ const weatherIcon = (code, isDay) => {
 const MonoClock = ({ looks, run }) => {
   const [now, setNow] = useState(new Date());
   const [weather, setWeather] = useState(null);
-  const [s, setS] = useState(BASE * looks.scale);
-  const root = useRef(null);
+
+  // single source of truth: the scale setting
+  const s = BASE * looks.scale;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
-    // size the clock from the real box, so it always fits
-    const ro = new ResizeObserver(([e]) => {
-      const { width, height } = e.contentRect;
-      if (width > 0 && height > 0) setS(Math.min(width / W, height / H));
-    });
-    ro.observe(root.current);
-    return () => { clearInterval(id); ro.disconnect(); };
+    return () => clearInterval(id);
   }, []);
 
-  // scale -> ask for a new box size
+  // scale -> window size
   useEffect(() => {
     setWidth(Math.round(BASE * W * looks.scale));
     setHeight(Math.round(BASE * H * looks.scale));
@@ -82,7 +77,7 @@ const MonoClock = ({ looks, run }) => {
   const small = s * 0.06;
 
   return (
-    <div ref={root} style={{
+    <div style={{
       display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start",
       width: "100%", height: "100%", margin: 0, padding: 0,
     }}>
