@@ -497,17 +497,14 @@ const Player = () => {
 
       {players.length === 0 ? (
         <div
-          className="flex items-center gap-7 h-[29px] px-4 font-sans text-[11px] font-medium"
-          style={{
-            color: "rgb(var(--text, 255,255,255))",
-          }}
+          className="flex items-center h-[29px] pl-1.5 pr-3 gap-2 font-sans text-[11px] font-medium"
+          style={{ color: "rgb(var(--text, 255,255,255))" }}
         >
           <img
             src={placeholder}
-            alt=""
-            className="flex-none w-[21px] h-[21px] rounded-[6px] object-cover border-[1px] border-[#ffffff15]"
+            className="shrink-0 w-[21px] h-[21px] rounded-[6px] object-cover border border-[#ffffff15]"
           />
-          <span>
+          <span className="flex-1 min-w-0 truncate text-center">
             {supported === false ? "Update the app" : "Nothing playing"}
           </span>
         </div>
