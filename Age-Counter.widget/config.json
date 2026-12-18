@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Age Counter",
+  "description": "A real-time age counter displaying your exact age in years with 9 decimal places.",
+  "email": "getappinapp@gmail.com"
 }

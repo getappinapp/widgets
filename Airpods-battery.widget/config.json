@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Airpods battery",
+  "description": "Shows your Airpods battery in cool UI widget.",
+  "email": "getappinapp@gmail.com"
 }

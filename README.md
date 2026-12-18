@@ -1,4 +1,4 @@
-A collection of desktop widgets for [Appinapp](https://appinapp.mutawirr.uz) — clocks, timers, productivity, system stats, and API-driven widgets. Each widget is a self-contained folder with an `index.jsx`, a `widget.json` manifest, a `README.md`, and a `screenshot.png`.
+A collection of desktop widgets for [Appinapp](https://appinapp.mutawirr.uz) — clocks, timers, productivity, system stats, and API-driven widgets. Each widget is a self-contained folder with an `index.jsx`, a `config.json` manifest, a `README.md`, and a `screenshot.png`.
 
 ## Widgets
 
@@ -37,7 +37,7 @@ Each widget folder has its own `README.md` with features, how it works, and cust
 ```
 <Name>.widget/
 ├── index.jsx      # widget UI + exports (command, refreshFrequency, width, height, x, y, className)
-├── widget.json    # name, description, author email (Block-timer uses widgets.json)
+├── config.json    # name, description, email (required) + renderMode, width, height, x, y, etc. (optional)
 ├── README.md      # per-widget docs (shared template: Features / How it works / Customization / Notes / License)
 └── screenshot.png # preview image
 ```

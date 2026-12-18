@@ -3,8 +3,8 @@
   "zIndex": "normal",
   "width": 396,
   "height": 420,
-  "x": 532,
-  "y": 253,
+  "x": -41,
+  "y": 574,
   "onAllWorkspaces": true,
   "clickThrough": false,
   "refreshFrequency": null,
@@ -13,5 +13,8 @@
     "variant": 0,
     "corner_radius": 5,
     "tint_color": null
-  }
+  },
+  "name": "Mono Clock",
+  "description": "Monospaced digital clock widget.",
+  "email": "getappinapp@gmail.com"
 }

@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Todo",
+  "description": "A minimalistic, modern to-do list widget with persistent tasks, quick-add, and one-click complete.",
+  "email": "getappinapp@gmail.com"
 }

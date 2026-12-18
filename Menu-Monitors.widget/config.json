@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Menu Monitors",
+  "description": "Vertical CPU, GPU, RAM system monitor meters.",
+  "email": "getappinapp@gmail.com"
 }

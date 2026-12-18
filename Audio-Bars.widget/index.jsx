@@ -28,30 +28,6 @@ const MIN_BAR = 4;
 const num = (v, fallback) =>
   typeof v === "number" && Number.isFinite(v) ? v : fallback;
 
-const normalize = (s = {}) => ({
-  barColor: s.barColor ?? DEFAULTS.barColor,
-  lineCount: num(s.lineCount, DEFAULTS.lineCount),
-  barWidth: num(s.barWidth, DEFAULTS.barWidth),
-  gap: num(s.gap ?? s.gapBetween ?? s.barGap, DEFAULTS.gap),
-  sensitivity: num(s.sensitivity ?? s.multiplier, DEFAULTS.sensitivity),
-  defaultLinesHeight: num(s.defaultLinesHeight, DEFAULTS.defaultLinesHeight),
-  verticalPosition: num(
-    s.verticalPosition ?? s.posY,
-    DEFAULTS.verticalPosition,
-  ),
-  horizontalPosition: num(
-    s.horizontalPosition ?? s.posX,
-    DEFAULTS.horizontalPosition,
-  ),
-  doubleSidedY:
-    s.doubleSidedY ??
-    s.isDoubleSidedY ??
-    s.isDoubleSided ??
-    DEFAULTS.doubleSidedY,
-  doubleSidedX: s.doubleSidedX ?? s.isDoubleSidedX ?? DEFAULTS.doubleSidedX,
-  useDifferenceBlend: s.useDifferenceBlend ?? DEFAULTS.useDifferenceBlend,
-});
-
 const REV = new Uint16Array(FFT_N);
 for (let i = 0; i < FFT_N; i++) {
   let r = 0;
@@ -95,14 +71,26 @@ const fftForward = (re, im) => {
   }
 };
 
-const AudioLines = ({ settings }) => {
+const AudioLines = ({ looks }) => {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const ringRef = useRef(null);
   const freshRef = useRef(false);
-  const cfg = useRef(normalize(settings));
+  const cfg = useRef(null);
 
-  cfg.current = normalize(settings);
+  cfg.current = {
+    barColor: looks?.barColor ?? DEFAULTS.barColor,
+    lineCount: num(looks?.lineCount, DEFAULTS.lineCount),
+    barWidth: num(looks?.barWidth, DEFAULTS.barWidth),
+    gap: num(looks?.gap ?? looks?.gapBetween ?? looks?.barGap, DEFAULTS.gap),
+    sensitivity: num(looks?.sensitivity ?? looks?.multiplier, DEFAULTS.sensitivity),
+    defaultLinesHeight: num(looks?.defaultLinesHeight, DEFAULTS.defaultLinesHeight),
+    verticalPosition: num(looks?.verticalPosition ?? looks?.posY, DEFAULTS.verticalPosition),
+    horizontalPosition: num(looks?.horizontalPosition ?? looks?.posX, DEFAULTS.horizontalPosition),
+    doubleSidedY: looks?.doubleSidedY ?? looks?.isDoubleSidedY ?? looks?.isDoubleSided ?? DEFAULTS.doubleSidedY,
+    doubleSidedX: looks?.doubleSidedX ?? looks?.isDoubleSidedX ?? DEFAULTS.doubleSidedX,
+    useDifferenceBlend: looks?.useDifferenceBlend ?? DEFAULTS.useDifferenceBlend,
+  };
 
   useEffect(() => {
     const ring = new Float32Array(FFT_N);
@@ -201,18 +189,18 @@ const AudioLines = ({ settings }) => {
     };
 
     const draw = () => {
-      const c = cfg.current;
-      const count = Math.max(1, Math.round(c.lineCount));
+      const c2 = cfg.current;
+      const count = Math.max(1, Math.round(c2.lineCount));
       const side = Math.max(0, count - 1);
       const s = h / APP_H;
-      const rest = Math.max(MIN_BAR, c.defaultLinesHeight);
+      const rest = Math.max(MIN_BAR, c2.defaultLinesHeight);
 
       if (vals.length !== side + 1) vals = new Array(side + 1).fill(0);
       if (targets.length !== side + 1) targets = new Array(side + 1).fill(0);
 
       if (freshRef.current) {
         freshRef.current = false;
-        const px = computeTargets(computeMagnitudes(), side + 1, c.sensitivity);
+        const px = computeTargets(computeMagnitudes(), side + 1, c2.sensitivity);
         for (let d = 0; d <= side; d++) targets[d] = px[d];
       }
 
@@ -223,26 +211,26 @@ const AudioLines = ({ settings }) => {
       }
 
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = c.useDifferenceBlend
+      ctx.globalCompositeOperation = c2.useDifferenceBlend
         ? "difference"
         : "source-over";
-      const ax = w * (c.horizontalPosition / 100);
-      const ay = h * (1 - c.verticalPosition / 100);
-      const step = c.barWidth + c.gap;
-      const bw = Math.max(1, c.barWidth);
+      const ax = w * (c2.horizontalPosition / 100);
+      const ay = h * (1 - c2.verticalPosition / 100);
+      const step = c2.barWidth + c2.gap;
+      const bw = Math.max(1, c2.barWidth);
 
       const renderBar = (x, d) => {
         const mag = Math.max(MIN_BAR, rest + vals[d]);
         const opacity = Math.min(1, 0.8 + (mag / 200) * 0.2);
         const bh = Math.max(1, Math.round(mag * s));
-        if (c.doubleSidedY) {
-          drawBar(x, Math.round(ay - bh / 2), bw, bh, c.barColor, opacity);
+        if (c2.doubleSidedY) {
+          drawBar(x, Math.round(ay - bh / 2), bw, bh, c2.barColor, opacity);
         } else {
-          drawBar(x, Math.round(ay - bh), bw, bh, c.barColor, opacity);
+          drawBar(x, Math.round(ay - bh), bw, bh, c2.barColor, opacity);
         }
       };
 
-      if (c.doubleSidedX) {
+      if (c2.doubleSidedX) {
         for (let i = -side; i <= side; i++) {
           renderBar(Math.round(ax + i * step - bw / 2), Math.abs(i));
         }
@@ -272,3 +260,17 @@ const AudioLines = ({ settings }) => {
 };
 
 export default AudioLines;
+
+export const looks = {
+  barColor: { type: "color", label: "Bar color", default: "#ffffff" },
+  lineCount: { type: "number", label: "Bar count", default: 8, min: 1, max: 64, step: 1 },
+  barWidth: { type: "number", label: "Bar width", default: 1, min: 0.5, max: 8, step: 0.5 },
+  gap: { type: "number", label: "Gap between bars", default: 36, min: 0, max: 200, step: 1 },
+  sensitivity: { type: "number", label: "Sensitivity", default: 5, min: 0, max: 50, step: 0.5 },
+  defaultLinesHeight: { type: "number", label: "Resting height", default: 0, min: 0, max: 100, step: 1 },
+  verticalPosition: { type: "number", label: "Vertical position %", default: 8, min: 0, max: 100, step: 1 },
+  horizontalPosition: { type: "number", label: "Horizontal position %", default: 50, min: 0, max: 100, step: 1 },
+  doubleSidedY: { type: "checkbox", label: "Double sided Y", default: false },
+  doubleSidedX: { type: "checkbox", label: "Double sided X", default: true },
+  useDifferenceBlend: { type: "checkbox", label: "Difference blend", default: true },
+};

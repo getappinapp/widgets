@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Date",
+  "description": "Displays the current day of the week in large text using the custom Anurati font and be refreshed once per day.",
+  "email": "developerbola08@gmail.com"
 }

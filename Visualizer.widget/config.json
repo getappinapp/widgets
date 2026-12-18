@@ -3,8 +3,8 @@
   "zIndex": "bottom",
   "width": 420,
   "height": 420,
-  "x": 525,
-  "y": 268,
+  "x": 24,
+  "y": 507,
   "onAllWorkspaces": true,
   "clickThrough": true,
   "refreshFrequency": null,
@@ -13,5 +13,8 @@
     "variant": 2,
     "corner_radius": 40,
     "tint_color": null
-  }
+  },
+  "name": "Visualizer",
+  "description": "Audio visualizer widget.",
+  "email": "getappinapp@gmail.com"
 }

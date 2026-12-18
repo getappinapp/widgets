@@ -13,5 +13,8 @@
     "variant": 0,
     "corner_radius": 5,
     "tint_color": null
-  }
+  },
+  "name": "Menu Clock",
+  "description": "A compact menu bar clock with expandable calendar view.",
+  "email": "getappinapp@gmail.com"
 }

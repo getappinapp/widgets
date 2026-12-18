@@ -4,7 +4,7 @@
   "width": 800,
   "height": 280,
   "x": 327,
-  "y": 760,
+  "y": 704,
   "onAllWorkspaces": true,
   "clickThrough": true,
   "refreshFrequency": null,
@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Audio Bars",
+  "description": "System audio level visualization widget.",
+  "email": "getappinapp@gmail.com"
 }

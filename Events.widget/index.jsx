@@ -19,8 +19,8 @@ const rgb = (hex) => {
   const h = (hex || "#888888").replace("#", "");
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) || 0);
 };
-const rgba = (hex, a) => {
-  const [r, g, b] = rgb(hex);
+const rgba = (hex, a, darkness = 0) => {
+  const [r, g, b] = rgb(hex).map((v) => Math.round(v * (1 - darkness)));
   return `rgba(${r},${g},${b},${a})`;
 };
 const lighten = (hex, amt) => {
@@ -104,7 +104,7 @@ const Calendar = ({ output, error, looks }) => {
         <div className="cal-day flex flex-col gap-[7px]">
           {error && (
             <div className="cal-msg text-[rgba(255,255,255,0.55)] p-[12px_6px] leading-[1.4]">
-              Can't read Calendar. Allow access in System Settings → Privacy & Security → Automation.
+              Can't read Calendar. Allow calendar access for Appinapp in System Settings → Privacy & Security → Calendars, then restart Appinapp.
             </div>
           )}
           {!error && !base && <div className="cal-msg text-[rgba(255,255,255,0.55)] p-[12px_6px] leading-[1.4]">Loading…</div>}
@@ -117,17 +117,17 @@ const Calendar = ({ output, error, looks }) => {
                 className={"cal-ev" + (compact ? " compact" : "") + " relative box-border flex-none overflow-hidden"}
                 style={{
                   height: h,
-                  background: rgba(color, looks.bgOpacity / 100),
+                  background: rgba(color, looks.bgOpacity / 100, looks.darkness / 100),
                   color: lighten(color, compact ? 0.05 : 0.3),
                   "--accent": color,
                   borderRadius: looks.radius + "px",
-                  padding: compact ? "5px 10px 5px 16px" : "8px 10px 8px 16px",
+                  padding: compact ? "5px 10px 5px 16px" : "6px 10px 8px 20px",
                 }}
               >
-                <div className="cal-name font-[500] leading-[1.25] whitespace-nowrap overflow-hidden text-ellipsis">{ev.name}</div>
+                <div className="cal-name font-[500] whitespace-nowrap overflow-hidden text-ellipsis">{ev.name}</div>
                 {!compact && (
-                  <div className="cal-time flex items-center gap-6 mt-2 opacity-95">
-                    <Clock size={Math.round(looks.size * 1.05)} />
+                  <div className="cal-time flex items-center gap-2 opacity-95">
+                    <Clock size={Math.round(looks.size * 1)} />
                     <span>
                       {fmtTime(ev.start)} - {fmtTime(ev.end)}
                     </span>
@@ -148,7 +148,8 @@ export const looks = {
   font: { type: "font", label: "Font", default: "system-ui" },
   size: { type: "number", label: "Font size", default: 17, min: 11, max: 28, step: 1 },
   radius: { type: "number", label: "Roundness", default: 9, min: 0, max: 24, step: 1 },
-  bgOpacity: { type: "number", label: "Card tint (%)", default: 22, min: 5, max: 60, step: 1 },
+  bgOpacity: { type: "number", label: "Card tint (%)", default: 22, min: 5, max: 100, step: 1 },
+  darkness: { type: "number", label: "Background darkness (%)", default: 35, min: 0, max: 100, step: 1 },
 };
 
 export const className = `

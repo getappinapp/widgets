@@ -13,5 +13,8 @@
     "variant": 2,
     "corner_radius": 40,
     "tint_color": null
-  }
+  },
+  "name": "Custom HUD",
+  "description": "Custom heads-up display widget.",
+  "email": "getappinapp@gmail.com"
 }

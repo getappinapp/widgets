@@ -13,5 +13,8 @@
     "variant": null,
     "corner_radius": null,
     "tint_color": null
-  }
+  },
+  "name": "Now Playing",
+  "description": "A Spotify current playing track showing with giving next/prev, play/pause features.",
+  "email": "getappinapp@gmail.com"
 }
