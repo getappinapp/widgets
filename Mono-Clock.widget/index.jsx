@@ -85,7 +85,7 @@ const MonoClock = ({ looks, run }) => {
         @font-face { font-family: "MonoClock"; src: url(${font}) format("truetype"); }
       `}</style>
 
-      <div style={digits(looks.hours, 0)} className="mb-3">{pad(h)}</div>
+      <div style={digits(looks.hours, 0)} className="mb-1.5">{pad(h)}</div>
       <div style={digits(looks.minutes, s * 0.0201)}>{pad(now.getMinutes())}</div>
 
       {/* date + weather, one centered row */}
